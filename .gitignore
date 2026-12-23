@@ -1,0 +1,7 @@
+receipts/
+state/
+.build/
+*.log
+spike/out/
+.DS_Store
+.learnings/

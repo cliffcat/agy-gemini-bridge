@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="agy-gemini-bridge — Architecture">
+  <defs>
+    <marker id="arrow-down" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrow-side" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-side-rev" viewBox="0 0 12 12" refX="2" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 11 2 L 2 6 L 11 10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <style>
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 28px; font-weight: 700; fill: #0F172A; letter-spacing: -0.3px; }
+    .box-title { font-size: 19px; font-weight: 700; fill: #0F172A; }
+    .box-sub { font-size: 14px; font-weight: 400; fill: #475569; }
+    .badge-num { font-size: 15px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+    .edge-label { font-size: 13px; font-weight: 500; fill: #0369A1; text-anchor: middle; }
+    .edge-label-teal { font-size: 13px; font-weight: 500; fill: #0F766E; text-anchor: middle; }
+    .side-kicker { font-size: 10.5px; font-weight: 700; fill: #64748B; letter-spacing: 0.9px; }
+    .side-path { font-size: 13.5px; font-weight: 600; fill: #0F172A; }
+    .footer-note { font-size: 13.5px; font-weight: 500; fill: #64748B; }
+    .watermark { font-size: 13px; font-weight: 500; fill: #94A3B8; text-anchor: end; }
+  </style>
+
+  <!-- White background -->
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <rect x="64" y="42" width="6" height="28" rx="3" fill="#0D9488"/>
+  <text x="82" y="65" class="font-sans title">agy-gemini-bridge — Architecture</text>
+  <line x1="64" y1="88" x2="1216" y2="88" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Tier 1: Local Agent -->
+  <rect x="104" y="112" width="692" height="84" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="144" cy="154" r="16" fill="#2563EB"/>
+  <text x="144" y="159" class="font-sans badge-num">1</text>
+  <text x="176" y="147" class="font-sans box-title">Local Agent (agy / Pi / Codex / Claude Code)</text>
+  <text x="176" y="175" class="font-sans box-sub">MCP stdio JSON-RPC</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="450" y1="196" x2="450" y2="211" stroke="#0284C7" stroke-width="2"/>
+  <rect x="190" y="211" width="520" height="28" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <text x="450" y="230" class="font-mono edge-label">gemini_status · gemini_dispatch · gemini_wait · gemini_revise</text>
+  <line x1="450" y1="239" x2="450" y2="255" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow-down)"/>
+
+  <!-- Tier 2: server.mjs -->
+  <rect x="104" y="260" width="692" height="84" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+  <circle cx="144" cy="302" r="16" fill="#0284C7"/>
+  <text x="144" y="307" class="font-sans badge-num">2</text>
+  <text x="176" y="295" class="font-sans box-title">server.mjs (Node, zero deps)</text>
+  <text x="176" y="323" class="font-sans box-sub">prompt builder · task state · short mutex · lease renewal</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="450" y1="344" x2="450" y2="359" stroke="#0284C7" stroke-width="2"/>
+  <rect x="332" y="359" width="236" height="28" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <text x="450" y="378" class="font-mono edge-label">spawn .build/gemini-ax</text>
+  <line x1="450" y1="387" x2="450" y2="403" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow-down)"/>
+
+  <!-- Tier 3: gemini-ax -->
+  <rect x="104" y="408" width="692" height="84" rx="14" fill="#ECFEFF" stroke="#0891B2" stroke-width="2"/>
+  <circle cx="144" cy="450" r="16" fill="#0891B2"/>
+  <text x="144" y="455" class="font-sans badge-num">3</text>
+  <text x="176" y="443" class="font-sans box-title">gemini-ax (Swift · AXUIElement)</text>
+  <text x="176" y="471" class="font-sans box-sub">Apple Accessibility automation · stolen=false</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="450" y1="492" x2="450" y2="507" stroke="#0284C7" stroke-width="2"/>
+  <rect x="220" y="507" width="460" height="28" rx="14" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="450" y="526" class="font-sans edge-label-teal">mode switch · folder sync · model select · type · send</text>
+  <line x1="450" y1="535" x2="450" y2="551" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow-down)"/>
+
+  <!-- Tier 4: Gemini Desktop -->
+  <rect x="104" y="556" width="692" height="84" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <circle cx="144" cy="598" r="16" fill="#0D9488"/>
+  <text x="144" y="603" class="font-sans badge-num">4</text>
+  <text x="176" y="591" class="font-sans box-title">Gemini Desktop (task mode)</text>
+  <text x="176" y="619" class="font-sans box-sub">worktree edit + git commit · writes receipt</text>
+
+  <!-- Side artifact 1: state/tasks/<taskId>.json -->
+  <line x1="802" y1="302" x2="872" y2="302" stroke="#64748B" stroke-width="1.75" stroke-dasharray="5 4" marker-start="url(#arrow-side-rev)" marker-end="url(#arrow-side)"/>
+  <rect x="878" y="272" width="338" height="60" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="896" y="294" class="font-sans side-kicker">TASK STATE</text>
+  <text x="896" y="317" class="font-mono side-path">state/tasks/&lt;taskId&gt;.json</text>
+
+  <!-- Side artifact 2: receipts/<taskId>/r<n>.done.md -->
+  <line x1="800" y1="598" x2="872" y2="598" stroke="#64748B" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#arrow-side)"/>
+  <rect x="878" y="568" width="338" height="60" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="896" y="590" class="font-sans side-kicker">ROUND RECEIPT</text>
+  <text x="896" y="613" class="font-mono side-path">receipts/&lt;taskId&gt;/r&lt;n&gt;.done.md</text>
+
+  <!-- Footer -->
+  <line x1="64" y1="664" x2="1216" y2="664" stroke="#F1F5F9" stroke-width="1.5"/>
+  <text x="64" y="692" class="font-sans footer-note">Not a reverse proxy · no API</text>
+  <text x="1216" y="692" class="font-sans watermark">agy-gemini-bridge · cliffcat</text>
+</svg>

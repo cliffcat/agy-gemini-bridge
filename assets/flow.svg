@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="agy-gemini-bridge — Long Task Loop">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <style>
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 28px; font-weight: 700; fill: #0F172A; letter-spacing: -0.3px; }
+    .step-title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+    .step-sub { font-size: 13.5px; font-weight: 400; fill: #475569; }
+    .step-code { font-size: 13px; font-weight: 500; fill: #0F172A; }
+    .badge-num { font-size: 14px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+    .diamond-text { font-size: 17px; font-weight: 700; fill: #0F172A; text-anchor: middle; }
+    .branch-label { font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .done-text { font-size: 15.5px; font-weight: 700; fill: #0F766E; text-anchor: middle; }
+    .watermark { font-size: 13px; font-weight: 500; fill: #94A3B8; text-anchor: end; }
+  </style>
+
+  <!-- White background -->
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <rect x="64" y="42" width="6" height="28" rx="3" fill="#0D9488"/>
+  <text x="82" y="65" class="font-sans title">agy-gemini-bridge — Long Task Loop</text>
+  <line x1="64" y1="88" x2="1216" y2="88" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Step 1: gemini_dispatch -->
+  <rect x="64" y="136" width="320" height="122" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="96" cy="168" r="14" fill="#2563EB"/>
+  <text x="96" y="173" class="font-sans badge-num">1</text>
+  <text x="122" y="174" class="font-mono step-title">gemini_dispatch</text>
+  <text x="84" y="209" class="font-sans step-sub">First chat / later stages</text>
+  <text x="84" y="233" class="font-sans step-sub">pass conversationId to reuse chat</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="384" y1="197" x2="438" y2="197" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 2: Gemini Desktop -->
+  <rect x="444" y="136" width="376" height="122" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+  <circle cx="476" cy="168" r="14" fill="#0284C7"/>
+  <text x="476" y="173" class="font-sans badge-num">2</text>
+  <text x="502" y="174" class="font-sans step-title">Gemini Desktop</text>
+  <text x="464" y="208" class="font-sans step-sub">worktree edit + git commit</text>
+  <text x="464" y="233" class="font-mono step-code">write receipts/&lt;taskId&gt;/r&lt;n&gt;.done.md</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="820" y1="197" x2="874" y2="197" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 3: gemini_wait -->
+  <rect x="880" y="136" width="336" height="122" rx="14" fill="#ECFEFF" stroke="#0891B2" stroke-width="2"/>
+  <circle cx="912" cy="168" r="14" fill="#0891B2"/>
+  <text x="912" y="173" class="font-sans badge-num">3</text>
+  <text x="938" y="174" class="font-mono step-title">gemini_wait</text>
+  <text x="900" y="208" class="font-sans step-sub">polls receipt</text>
+  <text x="900" y="233" class="font-mono step-code">(slices ≤ MAX_WAIT_SEC)</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="1048" y1="258" x2="1048" y2="338" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 4: Main Agent review -->
+  <rect x="844" y="344" width="372" height="120" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <circle cx="876" cy="376" r="14" fill="#0D9488"/>
+  <text x="876" y="381" class="font-sans badge-num">4</text>
+  <text x="902" y="382" class="font-sans step-title">Main Agent review</text>
+  <text x="864" y="416" class="font-mono step-code">git log / git diff &lt;base&gt;..HEAD</text>
+  <text x="864" y="441" class="font-sans step-sub">run build &amp; tests</text>
+
+  <!-- Arrow 4 -> Decision Diamond -->
+  <line x1="844" y1="404" x2="770" y2="404" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Decision Diamond: Issues? -->
+  <polygon points="692,350 764,404 692,458 620,404" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="692" y="410" class="font-sans diamond-text">Issues?</text>
+
+  <!-- Yes Branch: Diamond -> Revise Box -->
+  <line x1="620" y1="404" x2="514" y2="404" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect x="546" y="389" width="44" height="28" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="568" y="408" class="font-sans branch-label" fill="#1D4ED8">Yes</text>
+
+  <!-- Revise Box -->
+  <rect x="104" y="350" width="404" height="108" rx="14" fill="#F0F9FF" stroke="#0284C7" stroke-width="2"/>
+  <text x="306" y="394" class="font-mono step-title" text-anchor="middle">gemini_revise feedback</text>
+  <text x="306" y="426" class="font-sans step-sub" text-anchor="middle">(same conversation, round+1, ≤ maxRounds)</text>
+
+  <!-- Loop-back Arrow: Revise Box -> Step 2 -->
+  <path d="M 306 350 L 306 312 Q 306 298 320 298 L 618 298 Q 632 298 632 284 L 632 264" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-blue)"/>
+
+  <!-- No Branch: Diamond -> Finish Box -->
+  <line x1="692" y1="458" x2="692" y2="540" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <rect x="670" y="484" width="44" height="28" rx="14" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <text x="692" y="503" class="font-sans branch-label" fill="#0F766E">No</text>
+
+  <!-- Finish Box -->
+  <rect x="372" y="546" width="640" height="78" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.2"/>
+  <text x="692" y="591" class="font-mono done-text">merge main · remove worktree · clean receipts/&lt;taskId&gt;/</text>
+
+  <!-- Footer watermark -->
+  <line x1="64" y1="664" x2="1216" y2="664" stroke="#F1F5F9" stroke-width="1.5"/>
+  <text x="1216" y="692" class="font-sans watermark">agy-gemini-bridge · cliffcat</text>
+</svg>
